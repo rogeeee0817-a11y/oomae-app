@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>大前農園</title>
+<meta name="theme-color" content="#2e6e3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大前農園">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #2e6e3a; overflow: hidden; }
+  body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  #app { position: absolute; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top); width: 100%; height: calc(100% - env(safe-area-inset-top)); border: 0; background: #fff; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #2e6e3a; color: #fff; font: 600 18px/1.4 -apple-system, "Hiragino Sans", sans-serif; transition: opacity .3s; z-index: 2; }
+  #splash img { width: 96px; height: 96px; border-radius: 22px; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash small { font-weight: 400; font-size: 13px; opacity: .8; }
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><div>大前農園</div><small>読み込み中…</small></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzGka9PJ3wSAkhZeJRBZ_vKemqYxYruvUkKVzqR2WmxwfkXD4kcOtgScfuWrIKlzIw/exec" allow="geolocation; clipboard-write" title="大前農園アプリ"></iframe>
+<script>
+  const f = document.getElementById('app'), s = document.getElementById('splash');
+  f.addEventListener('load', () => s.classList.add('hide'));
+  setTimeout(() => s.classList.add('hide'), 8000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
